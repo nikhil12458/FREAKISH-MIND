@@ -1,0 +1,316 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+html {
+  font-family: "Montserrat", sans-serif;
+  color: #ffffff;
+}
+
+body {
+  background-color: #1d1d1d;
+}
+
+@mixin flex-column($gap: 0rem) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+section {
+  max-width: 2000px;
+}
+
+nav {
+  max-width: 2000px;
+}
+
+nav {
+  width: 100%;
+  padding: 1rem 0.4rem;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+
+  .content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    h2 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #e3e2e2;
+    }
+
+    .middle {
+      gap: 2rem;
+      background-color: #333333;
+      padding: 0.7rem 1rem;
+      border-radius: 2rem;
+      display: none;
+      a {
+        text-decoration: none;
+        color: #ffffff;
+        text-transform: capitalize;
+        transition: all 0.3s ease-in-out;
+      }
+
+      a:hover {
+        color: #d5f903;
+      }
+    }
+
+    .right {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+
+      button.search {
+        background-color: transparent;
+        border: none;
+        outline: none;
+        color: #dfdcdc;
+
+        i {
+          font-size: 1.5rem;
+        }
+      }
+
+      button.account {
+        padding: 0.5rem 1rem;
+        background-color: transparent;
+        color: #dfdcdc;
+        outline: none;
+        border: 2px solid #d4f903c5;
+        border-radius: 2rem;
+        letter-spacing: 1px;
+        transition: all 0.3s ease-in-out;
+      }
+
+      button.account:hover {
+        background-color: #d4f903c5;
+        color: #1d1d1d;
+      }
+    }
+  }
+}
+
+section.main {
+  width: 100%;
+  @include flex-column(0rem);
+  align-items: center;
+
+  section.view1 {
+    width: 100%;
+    padding: 1rem 0.4rem;
+
+    .top-text {
+      width: 100%;
+      text-align: center;
+
+      h1 {
+        text-transform: capitalize;
+      }
+      h1:nth-child(1) {
+        font-size: 2.9rem;
+        font-weight: 400;
+        opacity: 0.9;
+      }
+      h1:nth-child(2) {
+        font-size: 2.6rem;
+        font-weight: 600;
+      }
+    }
+  }
+
+  section.view2 {
+    width: 100%;
+    background-color: #111111;
+    padding: 1rem 0.4rem;
+  }
+}
+
+@media (min-width: 900px) {
+  nav {
+    padding: 1rem 2rem;
+    .content {
+      h2 {
+        font-size: 1rem;
+      }
+
+      .middle {
+        display: flex;
+      }
+
+      .right {
+        gap: 1rem;
+      }
+    }
+  }
+
+  section.main {
+    section.view1 {
+      padding-bottom: 0rem;
+      .body {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+
+        .left {
+          width: 15%;
+          padding: 0.5rem 0.2rem;
+          img {
+            width: 100%;
+          }
+          p {
+            font-size: 0.7rem;
+            opacity: 0.9;
+            padding-top: 1rem;
+            text-align: left;
+          }
+        }
+        .middle {
+          width: 65%;
+          img {
+            width: 100%;
+          }
+        }
+        .right {
+          width: 20%;
+          padding: 4rem 2rem;
+          @include flex-column(2rem);
+          justify-content: space-between;
+          align-items: center;
+
+          .list {
+            @include flex-column(1rem);
+            h1 {
+              font-size: 2rem;
+              font-weight: 500;
+              span {
+                color: #d5f903;
+              }
+            }
+
+            p {
+              font-size: 0.7rem;
+              text-align: center;
+              color: #d5f903;
+            }
+
+            .first {
+              border-bottom: 2px solid #d5f903;
+              padding-bottom: 0.6rem;
+            }
+            .second {
+              border-bottom: 2px solid #d5f903;
+              padding-bottom: 0.6rem;
+            }
+          }
+
+          img {
+            width: 40%;
+          }
+        }
+      }
+    }
+    section.view2 {
+      padding: 4rem 3rem 2rem 3rem;
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .left {
+          text-transform: capitalize;
+          h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #d5f903;
+          }
+          h1 {
+            font-size: 2rem;
+            font-weight: 500;
+          }
+        }
+        .middle {
+          p {
+            font-size: 0.6rem;
+            font-weight: 500;
+            opacity: 0.8;
+            width: 60%;
+          }
+        }
+        .right {
+          display: flex;
+          gap: 0.6rem;
+          button {
+            padding: 1rem 1rem;
+            border-radius: 1rem;
+            border: none;
+            outline: none;
+            background-color: #ffffff;
+
+            i {
+              font-size: 2.2rem;
+            }
+          }
+
+          button:hover {
+            background-color: #111111;
+            outline: 1px solid #ffffff;
+            color: #ffffff;
+          }
+        }
+      }
+
+      .bottom {
+        width: 100%;
+        padding: 5vw 2vw;
+        display: flex;
+        gap: 6rem;
+        justify-content: center;
+        align-items: center;
+        .card-container {
+          padding: 1rem;
+          background-color: #333333;
+          border-radius: 2rem;
+          width: fit-content;
+          outline: 1px solid #ffffff;
+          overflow: hidden;
+          .card {
+            position: relative;
+            img:nth-child(2) {
+              width: 12vw;
+              position: absolute;
+              bottom: 1.7%;
+              left: 50%;
+              transform: translateX(-50%);
+            }
+          }
+          .card::before{
+            content: "Ends in\A 2hr: 56m: 21s";
+            white-space: pre;
+            display: inline-block;
+            font-weight: 600;
+            font-size: .7rem;
+            opacity: .8;
+            position: absolute;
+            right: 0;
+          }
+        }
+      }
+    }
+  }
+}
