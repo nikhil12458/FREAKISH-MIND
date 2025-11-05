@@ -44,7 +44,7 @@ nav {
 
   .content {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-around;
     align-items: center;
     h2 {
       font-size: 1rem;
@@ -131,18 +131,215 @@ section.main {
         font-weight: 600;
       }
     }
+
+    .body {
+      width: 100%;
+      @include flex-column(0rem);
+      justify-content: space-between;
+
+      .left {
+        width: 100%;
+        padding: 0.5rem 0.2rem;
+        img {
+          width: 100%;
+        }
+        p {
+          font-size: 1rem;
+          opacity: 0.9;
+          padding-top: 1rem;
+          text-align: left;
+        }
+      }
+      .middle {
+        width: 100%;
+        img {
+          width: 100%;
+        }
+      }
+      .right {
+        width: 100%;
+        padding: 1rem 1rem;
+        @include flex-column(2rem);
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+
+        .list {
+          @include flex-column(1rem);
+          flex-direction: row;
+          justify-content: space-between;
+          width: 100%;
+          h1 {
+            font-size: 2rem;
+            font-weight: 500;
+            span {
+              color: #d5f903;
+            }
+          }
+
+          p {
+            font-size: 0.9rem;
+            text-align: center;
+            color: #d5f903;
+          }
+
+          .first {
+            border-bottom: 2px solid #d5f903;
+            padding-bottom: 0.6rem;
+          }
+          .second {
+            border-bottom: 2px solid #d5f903;
+            padding-bottom: 0.6rem;
+          }
+          .third {
+            border-bottom: 2px solid #d5f903;
+            padding-bottom: 0.6rem;
+          }
+        }
+
+        img {
+          width: 40%;
+          display: none;
+        }
+      }
+    }
   }
 
   section.view2 {
     width: 100%;
     background-color: #111111;
     padding: 1rem 0.4rem;
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      .left {
+        text-transform: capitalize;
+        h4 {
+          font-size: 1rem;
+          font-weight: 500;
+          color: #d5f903;
+        }
+        h1 {
+          font-size: 2rem;
+          font-weight: 500;
+        }
+      }
+      .middle {
+        display: none;
+        p {
+          font-size: 0.6rem;
+          font-weight: 500;
+          opacity: 0.8;
+          width: 60%;
+        }
+      }
+      .right {
+        display: flex;
+        gap: 0.6rem;
+        button {
+          padding: 1rem 1rem;
+          border-radius: 1rem;
+          border: none;
+          outline: none;
+          background-color: #ffffff;
+
+          i {
+            font-size: 2.2rem;
+          }
+        }
+
+        button:hover {
+          background-color: #111111;
+          outline: 1px solid #ffffff;
+          color: #ffffff;
+        }
+      }
+    }
+
+    .bottom {
+      width: 100%;
+      padding: 5vw 2vw;
+      @include flex-column(2rem);
+      justify-content: center;
+      align-items: center;
+      .box {
+        @include flex-column(1rem);
+        align-items: center;
+        .card-container {
+          padding: 1rem;
+          background-color: #333333;
+          border-radius: 1rem;
+          width: fit-content;
+          outline: 1px solid #ffffff;
+          overflow: hidden;
+          .card {
+            position: relative;
+            img:nth-child(2) {
+              width: 45vw;
+              position: absolute;
+              bottom: 1%;
+              left: 50%;
+              transform: translateX(-50%);
+            }
+          }
+          .card::before {
+            content: "Ends in\A 2hr: 56m: 21s";
+            white-space: pre;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 0.7rem;
+            opacity: 0.8;
+            position: absolute;
+            right: 0;
+            // z-index: 9;
+          }
+          .card::after {
+            content: "♢ 50 Ethereum";
+            display: inline-block;
+            background-color: #333333;
+            padding: 0.5rem;
+            border-top-right-radius: 0.7rem;
+            font-weight: 600;
+            font-size: 0.7rem;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+          }
+        }
+        button {
+          width: fit-content;
+          font-size: 0.8rem;
+          text-transform: uppercase;
+          font-weight: 500;
+          padding: 0.5rem 2rem;
+          border-radius: 0.5rem;
+          background-color: #333333;
+          color: #ffffff;
+          border: none;
+        }
+        .btn1 {
+          border-bottom: 2px solid #8c01fa;
+          border-right: 2px solid #8c01fa;
+        }
+        .btn2 {
+          border-bottom: 2px solid #d5f903;
+          border-right: 2px solid #d5f903;
+        }
+        .btn3 {
+          border-bottom: 2px solid #f96a02;
+          border-right: 2px solid #f96a02;
+        }
+      }
+    }
   }
 }
 
 @media (min-width: 900px) {
   nav {
     padding: 1rem 2rem;
+    justify-content: space-between;
     .content {
       h2 {
         font-size: 1rem;
@@ -221,6 +418,7 @@ section.main {
 
           img {
             width: 40%;
+            display: initial;
           }
         }
       }
@@ -245,6 +443,7 @@ section.main {
           }
         }
         .middle {
+          display: initial;
           p {
             font-size: 0.6rem;
             font-weight: 500;
@@ -279,6 +478,7 @@ section.main {
         width: 100%;
         padding: 5vw 2vw;
         display: flex;
+        flex-direction: row;
         gap: 6rem;
         justify-content: center;
         align-items: center;
@@ -295,7 +495,7 @@ section.main {
             .card {
               position: relative;
               img:nth-child(2) {
-                width: 12vw;
+                width: 15vw;
                 position: absolute;
                 bottom: 1%;
                 left: 50%;
@@ -317,8 +517,8 @@ section.main {
               content: "♢ 50 Ethereum";
               display: inline-block;
               background-color: #333333;
-              padding: .5rem;
-              border-top-right-radius: .7rem;
+              padding: 0.5rem;
+              border-top-right-radius: 0.7rem;
               font-weight: 600;
               font-size: 0.7rem;
               position: absolute;

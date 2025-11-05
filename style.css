@@ -38,7 +38,7 @@ nav {
 }
 nav .content {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
   align-items: center;
 }
 nav .content h2 {
@@ -118,15 +118,213 @@ section.main section.view1 .top-text h1:nth-child(2) {
   font-size: 2.6rem;
   font-weight: 600;
 }
+section.main section.view1 .body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0rem;
+  justify-content: space-between;
+}
+section.main section.view1 .body .left {
+  width: 100%;
+  padding: 0.5rem 0.2rem;
+}
+section.main section.view1 .body .left img {
+  width: 100%;
+}
+section.main section.view1 .body .left p {
+  font-size: 1rem;
+  opacity: 0.9;
+  padding-top: 1rem;
+  text-align: left;
+}
+section.main section.view1 .body .middle {
+  width: 100%;
+}
+section.main section.view1 .body .middle img {
+  width: 100%;
+}
+section.main section.view1 .body .right {
+  width: 100%;
+  padding: 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+section.main section.view1 .body .right .list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+}
+section.main section.view1 .body .right .list h1 {
+  font-size: 2rem;
+  font-weight: 500;
+}
+section.main section.view1 .body .right .list h1 span {
+  color: #d5f903;
+}
+section.main section.view1 .body .right .list p {
+  font-size: 0.9rem;
+  text-align: center;
+  color: #d5f903;
+}
+section.main section.view1 .body .right .list .first {
+  border-bottom: 2px solid #d5f903;
+  padding-bottom: 0.6rem;
+}
+section.main section.view1 .body .right .list .second {
+  border-bottom: 2px solid #d5f903;
+  padding-bottom: 0.6rem;
+}
+section.main section.view1 .body .right .list .third {
+  border-bottom: 2px solid #d5f903;
+  padding-bottom: 0.6rem;
+}
+section.main section.view1 .body .right img {
+  width: 40%;
+  display: none;
+}
 section.main section.view2 {
   width: 100%;
   background-color: #111111;
   padding: 1rem 0.4rem;
 }
+section.main section.view2 .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+section.main section.view2 .top .left {
+  text-transform: capitalize;
+}
+section.main section.view2 .top .left h4 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #d5f903;
+}
+section.main section.view2 .top .left h1 {
+  font-size: 2rem;
+  font-weight: 500;
+}
+section.main section.view2 .top .middle {
+  display: none;
+}
+section.main section.view2 .top .middle p {
+  font-size: 0.6rem;
+  font-weight: 500;
+  opacity: 0.8;
+  width: 60%;
+}
+section.main section.view2 .top .right {
+  display: flex;
+  gap: 0.6rem;
+}
+section.main section.view2 .top .right button {
+  padding: 1rem 1rem;
+  border-radius: 1rem;
+  border: none;
+  outline: none;
+  background-color: #ffffff;
+}
+section.main section.view2 .top .right button i {
+  font-size: 2.2rem;
+}
+section.main section.view2 .top .right button:hover {
+  background-color: #111111;
+  outline: 1px solid #ffffff;
+  color: #ffffff;
+}
+section.main section.view2 .bottom {
+  width: 100%;
+  padding: 5vw 2vw;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+}
+section.main section.view2 .bottom .box {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+section.main section.view2 .bottom .box .card-container {
+  padding: 1rem;
+  background-color: #333333;
+  border-radius: 1rem;
+  width: -moz-fit-content;
+  width: fit-content;
+  outline: 1px solid #ffffff;
+  overflow: hidden;
+}
+section.main section.view2 .bottom .box .card-container .card {
+  position: relative;
+}
+section.main section.view2 .bottom .box .card-container .card img:nth-child(2) {
+  width: 45vw;
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+section.main section.view2 .bottom .box .card-container .card::before {
+  content: "Ends in\a 2hr: 56m: 21s";
+  white-space: pre;
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.7rem;
+  opacity: 0.8;
+  position: absolute;
+  right: 0;
+}
+section.main section.view2 .bottom .box .card-container .card::after {
+  content: "♢ 50 Ethereum";
+  display: inline-block;
+  background-color: #333333;
+  padding: 0.5rem;
+  border-top-right-radius: 0.7rem;
+  font-weight: 600;
+  font-size: 0.7rem;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+section.main section.view2 .bottom .box button {
+  width: -moz-fit-content;
+  width: fit-content;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 0.5rem 2rem;
+  border-radius: 0.5rem;
+  background-color: #333333;
+  color: #ffffff;
+  border: none;
+}
+section.main section.view2 .bottom .box .btn1 {
+  border-bottom: 2px solid #8c01fa;
+  border-right: 2px solid #8c01fa;
+}
+section.main section.view2 .bottom .box .btn2 {
+  border-bottom: 2px solid #d5f903;
+  border-right: 2px solid #d5f903;
+}
+section.main section.view2 .bottom .box .btn3 {
+  border-bottom: 2px solid #f96a02;
+  border-right: 2px solid #f96a02;
+}
 
 @media (min-width: 900px) {
   nav {
     padding: 1rem 2rem;
+    justify-content: space-between;
   }
   nav .content h2 {
     font-size: 1rem;
@@ -201,6 +399,7 @@ section.main section.view2 {
   }
   section.main section.view1 .body .right img {
     width: 40%;
+    display: initial;
   }
   section.main section.view2 {
     padding: 4rem 3rem 2rem 3rem;
@@ -221,6 +420,9 @@ section.main section.view2 {
   section.main section.view2 .top .left h1 {
     font-size: 2rem;
     font-weight: 500;
+  }
+  section.main section.view2 .top .middle {
+    display: initial;
   }
   section.main section.view2 .top .middle p {
     font-size: 0.6rem;
@@ -251,6 +453,7 @@ section.main section.view2 {
     width: 100%;
     padding: 5vw 2vw;
     display: flex;
+    flex-direction: row;
     gap: 6rem;
     justify-content: center;
     align-items: center;
@@ -274,7 +477,7 @@ section.main section.view2 {
     position: relative;
   }
   section.main section.view2 .bottom .box .card-container .card img:nth-child(2) {
-    width: 12vw;
+    width: 15vw;
     position: absolute;
     bottom: 1%;
     left: 50%;
