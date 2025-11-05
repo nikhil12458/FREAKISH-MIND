@@ -282,32 +282,72 @@ section.main {
         gap: 6rem;
         justify-content: center;
         align-items: center;
-        .card-container {
-          padding: 1rem;
-          background-color: #333333;
-          border-radius: 2rem;
-          width: fit-content;
-          outline: 1px solid #ffffff;
-          overflow: hidden;
-          .card {
-            position: relative;
-            img:nth-child(2) {
-              width: 12vw;
+        .box {
+          @include flex-column(1rem);
+          align-items: center;
+          .card-container {
+            padding: 1rem;
+            background-color: #333333;
+            border-radius: 1rem;
+            width: fit-content;
+            outline: 1px solid #ffffff;
+            overflow: hidden;
+            .card {
+              position: relative;
+              img:nth-child(2) {
+                width: 12vw;
+                position: absolute;
+                bottom: 1%;
+                left: 50%;
+                transform: translateX(-50%);
+              }
+            }
+            .card::before {
+              content: "Ends in\A 2hr: 56m: 21s";
+              white-space: pre;
+              display: inline-block;
+              font-weight: 600;
+              font-size: 0.7rem;
+              opacity: 0.8;
               position: absolute;
-              bottom: 1.7%;
-              left: 50%;
-              transform: translateX(-50%);
+              right: 0;
+              // z-index: 9;
+            }
+            .card::after {
+              content: "♢ 50 Ethereum";
+              display: inline-block;
+              background-color: #333333;
+              padding: .5rem;
+              border-top-right-radius: .7rem;
+              font-weight: 600;
+              font-size: 0.7rem;
+              position: absolute;
+              left: 0;
+              bottom: 0;
             }
           }
-          .card::before{
-            content: "Ends in\A 2hr: 56m: 21s";
-            white-space: pre;
-            display: inline-block;
-            font-weight: 600;
-            font-size: .7rem;
-            opacity: .8;
-            position: absolute;
-            right: 0;
+          button {
+            width: fit-content;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 500;
+            padding: 0.5rem 2rem;
+            border-radius: 0.5rem;
+            background-color: #333333;
+            color: #ffffff;
+            border: none;
+          }
+          .btn1 {
+            border-bottom: 2px solid #8c01fa;
+            border-right: 2px solid #8c01fa;
+          }
+          .btn2 {
+            border-bottom: 2px solid #d5f903;
+            border-right: 2px solid #d5f903;
+          }
+          .btn3 {
+            border-bottom: 2px solid #f96a02;
+            border-right: 2px solid #f96a02;
           }
         }
       }
